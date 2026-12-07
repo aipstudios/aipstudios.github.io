@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Coffee Shop — Cozy Hand-Drawn Cafe Game by AIP Studio</title>
+  <meta name="description" content="Brew lattes, bake pastries, and run a hand-drawn cozy coffee shop with 15 adorable animal guests. Offline-friendly cozy mobile game by AIP Studio." />
+  <meta property="og:title" content="Mini Coffee Shop — Cozy Hand-Drawn Cafe Game" />
+  <meta property="og:description" content="Brew lattes, bake pastries & serve 15 adorable animal regulars across 4 cozy cafe themes!" />
+  <meta property="og:image" content="https://aipstudios.github.io/assets/hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #fbf0dc;
+      --cream-light: #fff9ee;
+      --tan: #eedbc0;
+      --wood: #8a5a38;
+      --espresso: #4b2e1e;
+      --espresso-dark: #3a2215;
+      --gold: #f2be52;
+      --gold-hover: #f9cb68;
+      --sage: #8cb369;
+      --muted: #7a5a40;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #fff9ee 0%, #fbf0dc 45%, #f3e0c2 100%);
+      color: var(--espresso);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    h1, h2, h3, .pill-btn, .brand { font-family: 'Fredoka', sans-serif; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 249, 238, 0.88);
+      border-bottom: 2px solid rgba(138, 90, 56, 0.2);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--espresso-dark);
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 2px solid var(--espresso);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--espresso-dark); }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--tan);
+      border: 2px solid var(--wood);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      font-family: 'Fredoka', sans-serif;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--espresso-dark);
+      box-shadow: 0 1px 3px rgba(75, 46, 30, 0.2);
+    }
+
+    /* Container */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 36px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--cream-light);
+      border: 2px solid var(--wood);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--wood);
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+      line-height: 1.15;
+      color: var(--espresso-dark);
+      margin-bottom: 14px;
+    }
+    .hero p.lead {
+      max-width: 680px;
+      margin: 0 auto 26px;
+      font-size: 1.12rem;
+      color: var(--muted);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 3px solid var(--espresso);
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      box-shadow: 0 4px 0 var(--espresso);
+    }
+    .pill-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--espresso); }
+    .pill-btn:active { transform: translateY(1px); box-shadow: 0 2px 0 var(--espresso); }
+    .pill-gold { background: var(--gold); color: var(--espresso-dark); }
+    .pill-gold:hover { background: var(--gold-hover); }
+    .pill-cream { background: var(--cream-light); color: var(--espresso); }
+    .pill-cream:hover { background: #fff; }
+
+    .hero-frame {
+      max-width: 960px;
+      margin: 0 auto;
+      border-radius: 26px;
+      padding: 8px;
+      background: var(--espresso);
+      box-shadow: 0 20px 50px rgba(75, 46, 30, 0.22);
+    }
+    .hero-frame img {
+      width: 100%;
+      display: block;
+      border-radius: 19px;
+      border: 3px solid #d6ae7e;
+    }
+
+    /* Sections */
+    section { padding: 54px 0; }
+    .sec-head { text-align: center; margin-bottom: 34px; }
+    .sec-head h2 { font-size: clamp(1.7rem, 3.2vw, 2.35rem); color: var(--espresso-dark); margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); max-width: 600px; margin: 0 auto; }
+
+    /* Feature cards */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--cream-light);
+      border: 3px solid var(--wood);
+      border-radius: 22px;
+      padding: 24px 22px;
+      box-shadow: 0 6px 0 rgba(75, 46, 30, 0.12);
+    }
+    .card-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--espresso-dark);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      padding: 3px 11px;
+      border-radius: 999px;
+      border: 2px solid var(--espresso);
+      margin-bottom: 12px;
+    }
+    .card h3 { font-size: 1.25rem; margin-bottom: 8px; color: var(--espresso-dark); }
+    .card p { font-size: 0.96rem; color: var(--muted); }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .shot-card {
+      background: var(--cream-light);
+      border: 3px solid var(--espresso);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 6px 0 rgba(75, 46, 30, 0.16);
+    }
+    .shot-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(75, 46, 30, 0.2); }
+    .shot-card img { width: 100%; display: block; }
+
+    /* Cast strip */
+    .cast-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+    }
+    .cast-item {
+      width: 132px;
+      background: var(--cream-light);
+      border: 2.5px solid var(--wood);
+      border-radius: 20px;
+      padding: 14px 10px 12px;
+      text-align: center;
+      box-shadow: 0 5px 0 rgba(75, 46, 30, 0.1);
+    }
+    .cast-item img {
+      height: 92px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 8px;
+    }
+    .cast-item span {
+      display: block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      color: var(--espresso-dark);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 2px solid rgba(138, 90, 56, 0.25);
+      background: rgba(255, 249, 238, 0.72);
+      padding: 36px 0;
+      margin-top: 20px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; font-weight: 700; }
+    .footer-links a:hover { color: var(--espresso-dark); text-decoration: underline; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(32, 18, 10, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96%;
+      max-height: 90vh;
+      border-radius: 18px;
+      border: 4px solid var(--cream);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <img src="assets/icon.png" alt="Mini Coffee Shop Icon" />
+        <span>Mini Coffee Shop</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features" data-en="Features" data-id="Fitur">Features</a>
+        <a href="#gallery" data-en="Screenshots" data-id="Galeri">Screenshots</a>
+        <a href="#cast" data-en="Characters" data-id="Karakter">Characters</a>
+        <a href="privacy-policy.html" data-en="Privacy Policy" data-id="Kebijakan Privasi">Privacy Policy</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-id" onclick="setLang('id')">ID</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge" data-en="Cozy Hand-Drawn Indie Cafe Game • Offline Friendly" data-id="Game Kafe Indie Gambar Tangan • Bisa Main Offline">
+        Cozy Hand-Drawn Indie Cafe Game • Offline Friendly
+      </div>
+      <h1 data-en="Brew Lattes, Bake Pastries &amp; Run Your Own Cozy Cafe" data-id="Seduh Kopi, Sajikan Kue &amp; Kelola Kafe Santaimu Sendiri">
+        Brew Lattes, Bake Pastries &amp; Run Your Own Cozy Cafe
+      </h1>
+      <p class="lead" data-en="Step behind the wooden counter, welcome 15 adorable animal regulars, unlock 4 cozy cafe themes, and grow your tiny neighborhood coffee shop into a 5-Star hangout." data-id="Berdirilah di balik meja bar kayu, sambut 15 pelanggan hewan menggemaskan, buka 4 tema kafe santai, dan kembangkan kafe kecilmu menjadi kafe bintang 5 favorit.">
+        Step behind the wooden counter, welcome 15 adorable animal regulars, unlock 4 cozy cafe themes, and grow your tiny neighborhood coffee shop into a 5-Star hangout.
+      </p>
+      <div class="cta-row">
+        <a class="pill-btn pill-gold" href="https://x.com/mini_coffeeshop" target="_blank" rel="noopener" data-en="Coming Soon on Google Play — Follow Updates" data-id="Segera di Google Play — Ikuti Update">
+          Coming Soon on Google Play — Follow Updates
+        </a>
+        <a class="pill-btn pill-cream" href="#gallery" data-en="Explore Screenshots" data-id="Lihat Screenshot">
+          Explore Screenshots
+        </a>
+      </div>
+      <div class="hero-frame">
+        <img src="assets/hero.jpg" alt="Mini Coffee Shop Key Art" />
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="sec-head">
+        <h2 data-en="Everything Cozy in One Cup" data-id="Semua Kehangatan dalam Satu Cangkir">Everything Cozy in One Cup</h2>
+        <p data-en="Designed for relaxing sessions — no forced pop-up ads, playable offline, in English &amp; Bahasa Indonesia." data-id="Dirancang untuk waktu santai — tanpa iklan pop-up paksa, bisa dimainkan offline, lengkap dalam Bahasa Indonesia &amp; Inggris.">
+          Designed for relaxing sessions — no forced pop-up ads, playable offline, in English &amp; Bahasa Indonesia.
+        </p>
+      </div>
+      <div class="features-grid">
+        <div class="card">
+          <span class="card-tag" data-en="4 Themes" data-id="4 Tema">4 Themes</span>
+          <h3 data-en="Hand-Painted Atmospheres" data-id="Suasana Gambar Tangan">Hand-Painted Atmospheres</h3>
+          <p data-en="Switch between Sunny Morning, Rainy Day with soft rain outside the glass, Golden Autumn, and Starry Night." data-id="Ganti suasana antara Pagi Cerah, Hari Hujan dengan rintik hujan di luar jendela, Musim Gugur, dan Malam Berbintang.">
+            Switch between Sunny Morning, Rainy Day with soft rain outside the glass, Golden Autumn, and Starry Night.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-tag" data-en="15 Guests" data-id="15 Tamu">15 Guests</span>
+          <h3 data-en="Adorable Animal Regulars" data-id="Pelanggan Hewan Lucu">Adorable Animal Regulars</h3>
+          <p data-en="Meet ducks, calico cats, capybaras, mushroom frogs, bears, otters, and more — each with their own favorite order." data-id="Temui bebek, kucing belang, kapibara, katak jamur, beruang, berang-berang, dan lainnya — masing-masing punya menu favorit.">
+            Meet ducks, calico cats, capybaras, mushroom frogs, bears, otters, and more — each with their own favorite order.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-tag" data-en="Menu &amp; Crew" data-id="Menu &amp; Staf">Menu &amp; Crew</span>
+          <h3 data-en="Artisanal Drinks &amp; Helpers" data-id="Minuman &amp; Staf Kafe">Artisanal Drinks &amp; Helpers</h3>
+          <p data-en="Master Cat Lattes, Matcha, Croissants &amp; Tiramisu, and recruit Mia &amp; Shiba to help during Lunch Rush and VIP visits." data-id="Kuasai Cat Latte, Matcha, Croissant &amp; Tiramisu, serta rekrut Mia &amp; Shiba untuk membantu saat jam ramai dan kunjungan VIP.">
+            Master Cat Lattes, Matcha, Croissants &amp; Tiramisu, and recruit Mia &amp; Shiba to help during Lunch Rush and VIP visits.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-tag" data-en="Cozy Play" data-id="Ramah Pemain">Cozy Play</span>
+          <h3 data-en="Fair &amp; Relaxing Progression" data-id="Progres Santai &amp; Adil">Fair &amp; Relaxing Progression</h3>
+          <p data-en="Daily Quests, Milestones, 7-Day Check-In, Offline Tip Jar, and 100% optional rewarded ads — never forced." data-id="Misi Harian, Pencapaian, Absen 7 Hari, Tip Offline, dan iklan berhadiah 100% opsional — tanpa gangguan.">
+            Daily Quests, Milestones, 7-Day Check-In, Offline Tip Jar, and 100% optional rewarded ads — never forced.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="sec-head">
+        <h2 data-en="Inside the Cafe" data-id="Intip Suasana Kafe">Inside the Cafe</h2>
+        <p data-en="Tap any screenshot to view full size." data-id="Klik gambar mana saja untuk memperbesar.">Tap any screenshot to view full size.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="shot-card" onclick="openLightbox('assets/shot1.jpg')"><img src="assets/shot1.jpg" alt="Living Diorama Title Screen" loading="lazy" /></div>
+        <div class="shot-card" onclick="openLightbox('assets/shot2.jpg')"><img src="assets/shot2.jpg" alt="Brew Drinks and Pastries" loading="lazy" /></div>
+        <div class="shot-card" onclick="openLightbox('assets/shot3.jpg')"><img src="assets/shot3.jpg" alt="Cozy Rainy Day Atmosphere" loading="lazy" /></div>
+        <div class="shot-card" onclick="openLightbox('assets/shot4.jpg')"><img src="assets/shot4.jpg" alt="Starry Night Cafe Theme" loading="lazy" /></div>
+        <div class="shot-card" onclick="openLightbox('assets/shot5.jpg')"><img src="assets/shot5.jpg" alt="Guestbook Codex and Hearts" loading="lazy" /></div>
+      </div>
+    </section>
+
+    <section id="cast">
+      <div class="sec-head">
+        <h2 data-en="Meet the Crew &amp; Regulars" data-id="Kenalan dengan Kru &amp; Pelanggan">Meet the Crew &amp; Regulars</h2>
+        <p data-en="A cozy cast waiting for their favorite cup of coffee." data-id="Para karakter menggemaskan yang menanti kopi favorit mereka.">A cozy cast waiting for their favorite cup of coffee.</p>
+      </div>
+      <div class="cast-row">
+        <div class="cast-item"><img src="assets/barista.png" alt="Barista" loading="lazy" /><span>Barista</span></div>
+        <div class="cast-item"><img src="assets/mia.png" alt="Mia" loading="lazy" /><span>Mia</span></div>
+        <div class="cast-item"><img src="assets/shiba.png" alt="Shiba" loading="lazy" /><span>Shiba</span></div>
+        <div class="cast-item"><img src="assets/cat.png" alt="Calico Cat" loading="lazy" /><span data-en="Calico Cat" data-id="Kucing Belang">Calico Cat</span></div>
+        <div class="cast-item"><img src="assets/duck.png" alt="Duck" loading="lazy" /><span data-en="Duck" data-id="Bebek">Duck</span></div>
+        <div class="cast-item"><img src="assets/frog.png" alt="Mushroom Frog" loading="lazy" /><span data-en="Mushroom Frog" data-id="Katak Jamur">Mushroom Frog</span></div>
+        <div class="cast-item"><img src="assets/capybara.png" alt="Capybara" loading="lazy" /><span data-en="Capybara" data-id="Kapibara">Capybara</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 AIP Studio &bull; Mini Coffee Shop</div>
+      <div class="footer-links">
+        <a href="https://x.com/mini_coffeeshop" target="_blank" rel="noopener">X (@mini_coffeeshop)</a>
+        <a href="https://www.instagram.com/minicoffee.shop/" target="_blank" rel="noopener">Instagram (@minicoffee.shop)</a>
+        <a href="privacy-policy.html" data-en="Privacy Policy" data-id="Kebijakan Privasi">Privacy Policy</a>
+        <a href="mailto:aipstudio99@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="Screenshot preview" />
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-id').classList.toggle('active', lang === 'id');
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+    }
+  </script>
+</body>
+</html>
