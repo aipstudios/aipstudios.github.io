@@ -151,32 +151,28 @@
       pointer-events: none;
     }
     .diorama-overlay {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 28px 34px 30px;
+      padding: 26px 32px 28px;
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
       gap: 20px;
-      color: var(--paper);
+      background: linear-gradient(180deg, #fff8eb 0%, #f6e7cd 100%);
+      border-top: 3px solid var(--wood-dark);
+      color: var(--ink);
     }
     .hero-text { max-width: 560px; }
     .hero-text h1 {
-      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
-      line-height: 1.1;
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      line-height: 1.12;
       font-weight: 700;
-      color: #fffaf0;
-      text-shadow: 0 3px 14px rgba(40, 20, 10, 0.65);
-      margin-bottom: 8px;
+      color: var(--ink);
+      margin-bottom: 6px;
     }
     .hero-text p {
-      font-size: 1.02rem;
+      font-size: 0.99rem;
       font-weight: 700;
-      color: #fbead0;
-      text-shadow: 0 2px 10px rgba(40, 20, 10, 0.65);
+      color: var(--ink-soft);
     }
     .hero-actions {
       display: flex;
@@ -427,8 +423,7 @@
 
     @media (max-width: 860px) {
       .cafe-split { grid-template-columns: 1fr; }
-      .diorama-overlay { position: static; background: #4c2e1c; padding: 24px 22px; }
-      .diorama-fade { display: none; }
+      .diorama-overlay { padding: 22px 20px; }
     }
     @media (max-width: 780px) {
       .nav { display: none; }
@@ -462,7 +457,6 @@
       <div class="wrap">
         <div class="diorama-stage">
           <img class="diorama-bg" src="assets/hero.jpg" alt="Mini Coffee Shop cozy hand-drawn cafe key art" />
-          <div class="diorama-fade"></div>
           <div class="diorama-overlay">
             <div class="hero-text">
               <h1 data-en="Brew Lattes, Bake Pastries &amp; Run Your Cozy Cafe!" data-id="Seduh Kopi, Panggang Kue &amp; Kelola Kafe Lucumu!">
